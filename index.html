@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Times - Découvrir la gastronomie, partager les délices</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --secondary: #F7931E;
+            --accent: #FFA400;
+            --light: #FFF9F0;
+            --dark: #2D2D2D;
+            --gray: #6C757D;
+            --success: #28A745;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏样式 */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* 横幅样式 */
+        .banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .banner-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .banner-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .banner h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            line-height: 1.2;
+        }
+
+        .banner p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .banner-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 14px 30px;
+            font-size: 1.1rem;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        /* 注册表单入口样式 */
+        .signup-entry {
+            flex: 0 0 400px;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            color: var(--dark);
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .signup-header h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .signup-header p {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        .signup-features {
+            margin: 25px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .feature-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        .signup-cta {
+            text-align: center;
+        }
+
+        .typeform-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 14px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .typeform-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .search-box {
+            display: flex;
+            max-width: 600px;
+            margin-top: 30px;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .search-box button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: var(--secondary);
+        }
+
+        /* 主要功能区样式 */
+        .main-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .action-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .action-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .action-description {
+            color: var(--gray);
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .action-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        /* 选项卡样式 */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 15px 30px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .tab.active {
+            color: var(--primary);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .tab:hover {
+            color: var(--primary);
+        }
+
+        /* 卡片网格样式 */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-category {
+            display: inline-block;
+            background: var(--light);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .card-description {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .rating {
+            color: var(--accent);
+        }
+
+        /* 页脚样式 */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* 页面内容样式 */
+        .page-content {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .page-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 美食地图样式 */
+        .map-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .map-placeholder {
+            text-align: center;
+            color: var(--gray);
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .restaurant-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .restaurant-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .restaurant-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .restaurant-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .restaurant-rating {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* 发表评论表单样式 */
+        .review-form {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .rating-stars {
+            display: flex;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .star {
+            font-size: 1.5rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .star:hover, .star.active {
+            color: var(--accent);
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* 返回按钮 */
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 20px;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: var(--secondary);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .banner-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .banner-text {
+                max-width: 100%;
+            }
+            
+            .signup-entry {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+            
+            .banner h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .banner h1 {
+                font-size: 2.3rem;
+            }
+            
+            .banner p {
+                font-size: 1rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .banner-actions {
+                justify-content: center;
+            }
+            
+            .main-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .restaurant-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .banner {
+                padding: 60px 0;
+            }
+            
+            .banner h1 {
+                font-size: 2rem;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                border-radius: 8px;
+            }
+            
+            .search-box input {
+                border-radius: 8px 8px 0 0;
+            }
+            
+            .search-box button {
+                padding: 12px;
+                border-radius: 0 0 8px 8px;
+            }
+            
+            .tab {
+                padding: 10px 15px;
+            }
+            
+            .card-img {
+                height: 180px;
+            }
+            
+            .signup-entry {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-utensils"></i>
+                    <span>Times</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#" onclick="showPage('home-page')">Accueil</a>
+                    <a href="#" onclick="showPage('map-page')">Carte</a>
+                    <a href="#" onclick="showPage('review-page')">Critiques</a>
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-outline">Connexion</button>
+                    <button class="btn btn-primary" onclick="window.open('https://form.typeform.com/to/rENHB2dI', '_blank')">Inscription</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主页面 -->
+    <div id="home-page" class="page-content active">
+        <!-- 横幅 - 包含注册入口 -->
+        <section class="banner">
+            <div class="container">
+                <div class="banner-content">
+                    <div class="banner-text">
+                        <h1>Découvrir la gastronomie, partager les délices</h1>
+                        <p>Explorez la gastronomie mondiale, enregistrez chaque expérience gustative mémorable et partagez vos histoires culinaires avec les amateurs de gastronomie</p>
+                        <div class="banner-actions">
+                            <button class="btn btn-primary btn-large" onclick="showPage('map-page')">Explorer la carte</button>
+                            <button class="btn btn-secondary btn-large" onclick="showPage('review-page')">Publier une critique</button>
+                        </div>
+                        <div class="search-box">
+                            <input type="text" placeholder="Rechercher des plats, restaurants ou lieux...">
+                            <button><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- 注册表单入口 -->
+                    <div class="signup-entry">
+                        <div class="signup-header">
+                            <h2>Rejoignez notre communauté</h2>
+                            <p>Inscrivez-vous en 2 minutes seulement</p>
+                        </div>
+                        
+                        <div class="signup-features">
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span>Accédez à des milliers de guides gastronomiques</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span>Partagez vos propres expériences culinaires</span>
+                            </div>
+                            <div class="feature-item">
+                                <div class="feature-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <span>Recevez des recommandations personnalisées</span>
+                            </div>
+                        </div>
+                        
+                        <div class="signup-cta">
+                            <a href="https://form.typeform.com/to/rENHB2dI" target="_blank" class="typeform-btn">
+                                <i class="fas fa-user-plus"></i>
+                                S'inscrire maintenant
+                            </a>
+                            <p style="margin-top: 15px; font-size: 0.9rem; color: var(--gray);">
+                                Déjà membre? <a href="#" style="color: var(--primary);">Connectez-vous</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 主要功能区 -->
+        <div class="container">
+            <div class="main-actions">
+                <!-- 用户注册 -->
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3 class="action-title">Rejoignez notre communauté</h3>
+                    <p class="action-description">Inscrivez-vous pour accéder à des milliers de guides gastronomiques, partager vos expériences et recevoir des recommandations personnalisées.</p>
+                    <a href="https://form.typeform.com/to/rENHB2dI" target="_blank" class="action-btn">
+                        <i class="fas fa-user-plus"></i>
+                        S'inscrire maintenant
+                    </a>
+                </div>
+
+                <!-- 发表美食评论 -->
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3 class="action-title">Partagez votre expérience</h3>
+                    <p class="action-description">Racontez votre aventure culinaire, évaluez les restaurants et aidez d'autres amateurs de gastronomie à découvrir de nouveaux endroits.</p>
+                    <a href="#" class="action-btn" onclick="showPage('review-page')">
+                        <i class="fas fa-edit"></i>
+                        Publier une critique
+                    </a>
+                </div>
+
+                <!-- 美食地图 -->
+                <div class="action-card">
+                    <div class="action-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3 class="action-title">Explorez la carte gastronomique</h3>
+                    <p class="action-description">Découvrez les meilleurs restaurants près de chez vous, filtrez par type de cuisine, prix et évaluations pour trouver l'endroit parfait.</p>
+                    <a href="#" class="action-btn" onclick="showPage('map-page')">
+                        <i class="fas fa-map-marked-alt"></i>
+                        Voir la carte
+                    </a>
+                </div>
+            </div>
+
+            <!-- 选项卡 -->
+            <div class="tabs">
+                <div class="tab active">Recommandé</div>
+                <div class="tab">Populaire</div>
+                <div class="tab">Nouveautés</div>
+            </div>
+
+            <!-- 卡片网格 -->
+            <div class="section-title">
+                <h2>Guides gastronomiques populaires</h2>
+            </div>
+            <div class="cards-grid">
+                <!-- 卡片1 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cuisine française" class="card-img">
+                    <div class="card-content">
+                        <span class="card-category">Cuisine française</span>
+                        <h3 class="card-title">Guide complet de la pâtisserie parisienne</h3>
+                        <p class="card-description">Découvrez les secrets des meilleures pâtisseries de Paris, des croissants parfaits aux macarons délicats...</p>
+                        <div class="card-footer">
+                            <div class="user-info">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Avatar utilisateur" class="avatar">
+                                <span class="user-name">Marie L.</span>
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 卡片2 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cuisine italienne" class="card-img">
+                    <div class="card-content">
+                        <span class="card-category">Cuisine italienne</span>
+                        <h3 class="card-title">Les véritables pâtes italiennes : un guide</h3>
+                        <p class="card-description">Apprenez à préparer des pâtes authentiques comme en Italie, des sauces aux techniques de cuisson...</p>
+                        <div class="card-footer">
+                            <div class="user-info">
+                                <img src="https://randomuser.me/api/portraits/men/44.jpg" alt="Avatar utilisateur" class="avatar">
+                                <span class="user-name">Luca M.</span>
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.9</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 卡片3 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cuisine asiatique" class="card-img">
+                    <div class="card-content">
+                        <span class="card-category">Cuisine asiatique</span>
+                        <h3 class="card-title">Sushi à Tokyo : des échoppes aux étoiles</h3>
+                        <p class="card-description">Parcourez Tokyo à la recherche des meilleurs sushis, des stands de rue aux restaurants étoilés...</p>
+                        <div class="card-footer">
+                            <div class="user-info">
+                                <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Avatar utilisateur" class="avatar">
+                                <span class="user-name">Yuki T.</span>
+                            </div>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <span>4.7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 美食地图页面 -->
+    <div id="map-page" class="page-content">
+        <div class="container">
+            <a href="#" class="back-btn" onclick="showPage('home-page')">
+                <i class="fas fa-arrow-left"></i>
+                Retour à l'accueil
+            </a>
+            
+            <div class="page-header">
+                <h1>Carte Gastronomique</h1>
+                <p>Découvrez les meilleurs restaurants près de chez vous</p>
+            </div>
+
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Carte interactive des restaurants</h3>
+                    <p>La carte alimentaire est toujours en cours d’élaboration</p>
+                </div>
+            </div>
+
+            <h2 style="margin-bottom: 20px;">Restaurants recommandés</h2>
+            <div class="restaurant-list">
+                <div class="restaurant-card">
+                    <h3 class="restaurant-name">Le Petit Bistro</h3>
+                    <div class="restaurant-info">
+                        <span>Cuisine française</span>
+                        <span class="restaurant-rating">4.7 ★</span>
+                    </div>
+                    <p>15 Rue de la Gastronomie, Paris</p>
+                </div>
+                
+                <div class="restaurant-card">
+                    <h3 class="restaurant-name">Sakura Sushi</h3>
+                    <div class="restaurant-info">
+                        <span>Cuisine japonaise</span>
+                        <span class="restaurant-rating">4.9 ★</span>
+                    </div>
+                    <p>22 Avenue du Japon, Paris</p>
+                </div>
+                
+                <div class="restaurant-card">
+                    <h3 class="restaurant-name">Trattoria Bella</h3>
+                    <div class="restaurant-info">
+                        <span>Cuisine italienne</span>
+                        <span class="restaurant-rating">4.5 ★</span>
+                    </div>
+                    <p>8 Rue de Naples, Paris</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 发表评论页面 -->
+    <div id="review-page" class="page-content">
+        <div class="container">
+            <a href="#" class="back-btn" onclick="showPage('home-page')">
+                <i class="fas fa-arrow-left"></i>
+                Retour à l'accueil
+            </a>
+            
+            <div class="page-header">
+                <h1>Partagez votre expérience</h1>
+                <p>Aidez d'autres amateurs de gastronomie en partageant votre avis</p>
+            </div>
+
+            <div class="review-form">
+                <form id="review-form">
+                    <div class="form-group">
+                        <label for="restaurant-name">Nom du restaurant</label>
+                        <input type="text" id="restaurant-name" class="form-control" placeholder="Entrez le nom du restaurant" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="restaurant-location">Localisation</label>
+                        <input type="text" id="restaurant-location" class="form-control" placeholder="Adresse du restaurant" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cuisine-type">Type de cuisine</label>
+                        <select id="cuisine-type" class="form-control" required>
+                            <option value="">Sélectionnez un type de cuisine</option>
+                            <option value="french">Française</option>
+                            <option value="italian">Italienne</option>
+                            <option value="japanese">Japonaise</option>
+                            <option value="chinese">Chinoise</option>
+                            <option value="indian">Indienne</option>
+                            <option value="mexican">Mexicaine</option>
+                            <option value="other">Autre</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Évaluation globale</label>
+                        <div class="rating-stars">
+                            <span class="star" data-rating="1">★</span>
+                            <span class="star" data-rating="2">★</span>
+                            <span class="star" data-rating="3">★</span>
+                            <span class="star" data-rating="4">★</span>
+                            <span class="star" data-rating="5">★</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="review-text">Votre expérience</label>
+                        <textarea id="review-text" class="form-control" rows="5" placeholder="Décrivez votre expérience au restaurant..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        Publier la critique
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Times</h3>
+                    <p>Notre mission est de créer des moments mémorables autour de la nourriture.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('home-page')">Accueil</a></li>
+                        <li><a href="#" onclick="showPage('map-page')">Carte gastronomique</a></li>
+                        <li><a href="#" onclick="showPage('review-page')">Publier une critique</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> contact@times.com</li>
+                        <li><i class="fas fa-phone"></i> +33 1 23 45 67 89</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Paris, France</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Times. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 页面切换功能
+        function showPage(pageId) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // 显示选中的页面
+            document.getElementById(pageId).classList.add('active');
+            
+            // 滚动到顶部
+            window.scrollTo(0, 0);
+        }
+
+        // 选项卡切换功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 移除所有active类
+                    tabs.forEach(t => t.classList.remove('active'));
+                    // 为当前选项卡添加active类
+                    this.classList.add('active');
+                });
+            });
+            
+            // 星级评分功能
+            const stars = document.querySelectorAll('.star');
+            
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = this.getAttribute('data-rating');
+                    
+                    // 重置所有星星
+                    stars.forEach(s => s.classList.remove('active'));
+                    
+                    // 激活选中的星星及之前的星星
+                    stars.forEach(s => {
+                        if (s.getAttribute('data-rating') <= rating) {
+                            s.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // 表单提交处理
+            document.getElementById('review-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Merci pour votre critique! Elle sera publiée après modération.');
+                this.reset();
+                
+                // 重置星星评分
+                stars.forEach(s => s.classList.remove('active'));
+                
+                // 返回主页
+                showPage('home-page');
+            });
+        });
+    </script>
+</body>
+</html>
